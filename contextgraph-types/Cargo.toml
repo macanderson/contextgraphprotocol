@@ -39,6 +39,7 @@ record-attestation = ["record-hash", "attestation"]
 [dependencies]
 serde.workspace = true
 sha2 = { workspace = true, optional = true }
+# Uses the workspace Ed25519 3 dependency only when attestation is enabled.
 ed25519-dalek = { workspace = true, optional = true }
 serde_json = { workspace = true, optional = true }
 # RFC 8785 (JCS), delegated rather than hand-rolled. JCS number serialization is

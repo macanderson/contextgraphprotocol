@@ -12,10 +12,8 @@ use contextgraph_types::attest::{
 };
 use contextgraph_types::{ContextFrame, FrameKind, Provenance};
 
-const FRAME_COMMITMENT: &str =
-    "cba5cb083177e61ce370ab586dbf7096508e5224ad18d213c902e014796c88ea";
-const FRAME_KEY: &str =
-    "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c";
+const FRAME_COMMITMENT: &str = "cba5cb083177e61ce370ab586dbf7096508e5224ad18d213c902e014796c88ea";
+const FRAME_KEY: &str = "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c";
 const FRAME_SIGNATURE: &str = concat!(
     "2f8af919196862e7f946a0117d65522da36592344cf46ffe00ab8e6ec0a6b5cd",
     "b132800b71b5cd161609378d8ebd789a0adc971cdb8856cd195c9154fe2b2d04",
@@ -51,8 +49,14 @@ fn frozen_v2_frame_signature_verifies_and_signing_stays_byte_identical() {
         AttestationVerdict::Valid
     );
     assert_eq!(
-        sign_commitment(&message, &[7; 32], "key-1", "oxagen", "2026-08-27T00:00:00Z")
-            .signature,
+        sign_commitment(
+            &message,
+            &[7; 32],
+            "key-1",
+            "oxagen",
+            "2026-08-27T00:00:00Z"
+        )
+        .signature,
         FRAME_SIGNATURE
     );
 }
@@ -124,10 +128,8 @@ mod records {
     };
     use contextgraph_types::{AttestationVerdict, RecordAttestation};
 
-    const HASH: &str =
-        "sha256:b45eebfdfe7e6e5056bf25d84864cf9acd731eef120a1f6de129fb788c3b34dc";
-    const KEY: &str =
-        "495b4a0a4a16c5444d8626a7ae0bc6eca613676b51fb947238cb8238baa9fde5";
+    const HASH: &str = "sha256:b45eebfdfe7e6e5056bf25d84864cf9acd731eef120a1f6de129fb788c3b34dc";
+    const KEY: &str = "495b4a0a4a16c5444d8626a7ae0bc6eca613676b51fb947238cb8238baa9fde5";
     const SIGNATURE: &str = concat!(
         "8cce3f453510c50d88821eb57dd1767827ba7ab5e29d072b1fadf29583313a04",
         "635521228a62b3015399ca8676394087a2bb861a4f893ff4912dea43fdccb905",
