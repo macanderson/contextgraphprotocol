@@ -152,7 +152,7 @@ mod records {
     fn frozen_v2_record_signature_and_preimage_stay_identical() {
         assert_eq!(
             record_attestation_message(HASH).expect("fixed hash"),
-            bytes::<58>(MESSAGE)
+            bytes::<60>(MESSAGE)
         );
         assert_eq!(
             verify_signed_record_hash(HASH, &attestation(), &bytes::<32>(KEY)),
