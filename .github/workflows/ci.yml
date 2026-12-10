@@ -471,7 +471,10 @@ jobs:
 
   sdk-python-interpreters:
     name: sdk (python) runs on ${{ matrix.role }} interpreter (${{ matrix.python }})
-    runs-on: ubuntu-latest
+    # Pinned to 24.04: the ubuntu-latest image moved to 26.04, and
+    # actions/setup-python publishes no 3.9 build for it, so the floor leg
+    # failed before it ran. Move this pin when the floor rises past 3.9.
+    runs-on: ubuntu-24.04
     # `requires-python = ">=3.9"` is a promise to every pip resolver, and every
     # other Python job here pins 3.12, so for a long time nothing ran the SDK
     # on any interpreter but that one (#107). The floor and the newest release
