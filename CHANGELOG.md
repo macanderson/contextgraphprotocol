@@ -155,6 +155,7 @@ text lands without a human merge.
   pin's version comment, and fails on a `uses:` line it cannot parse.
 
 ### Changed
+- `ed25519-dalek` moves from 2 to 3, which carries `curve25519-dalek` 5.1.0 and so clears RUSTSEC-2026-0620 (advisory in `curve25519-dalek` 4.1.3). No public API changes: the crate names no `ed25519_dalek` type, and keys, signatures and attestation test vectors are byte-identical. The attestation feature now builds two `sha2` majors, 0.10 for the protocol's own digests and 0.11 inside `ed25519-dalek`.
 - A host now verifies a signed result-set root once per answer instead of once per frame (#133; ADR 0031).
 - `root_from_proof` and `verify_frame_inclusion` reject an inclusion proof whose length or sides don't match its stated `leaf_index` / `leaf_count`, before any hashing. The host also rejects a proof whose `leaf_count` differs from the answer's frame count (F12). Honest proofs are unaffected.
 - `SPEC.md`:
