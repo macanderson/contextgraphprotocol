@@ -112,31 +112,44 @@ jobs:
     name: oxagen's vendored CGP fixtures replay against CGP HEAD (advisory on PR, gating on schedule)
     runs-on: ubuntu-latest
     steps:
-      # oxagen (macanderson/oxagen, public) vendors two of this repo's fixture
-      # sets — the contextgraph-1.0 golden profile and the contextgraph-trace
-      # journals — each beside a manifest.json naming this repo, the commit it
-      # was copied at, and a sha256 per file. It consumes data, not crates, so
-      # this half replays those copies through HEAD's own fixture tests rather
-      # than building oxagen (the script's docstring has the full argument).
+      # oxagen's code is in oxageninc/product, a private repository. It vendors
+      # two of this repo's fixture sets, the contextgraph-1.0 golden profile
+      # and the contextgraph-trace journals, each beside a manifest.json naming
+      # this repo, the commit it was copied at, and a sha256 per file. It
+      # consumes data, not crates, so this half replays those copies through
+      # HEAD's own fixture tests rather than building oxagen (the script's
+      # docstring has the full argument).
       #
-      # This job used to check out `macanderson/oxagen-platform` behind an
-      # OXAGEN_PLATFORM_TOKEN gate and, with no token, report success having
-      # checked nothing (#104). That repository does not exist; the one it
-      # meant is public and needs no secret (#139).
+      # Reading a private repository needs a token. OXAGEN_PRODUCT_READ_TOKEN
+      # is a read-only token for oxageninc/product. Without it this job fails
+      # at its first step, on every event, because a canary that reports
+      # success having checked nothing is the failure this job once had (#104).
+      - name: Require the oxageninc/product read token
+        env:
+          OXAGEN_PRODUCT_READ_TOKEN: ${{ secrets.OXAGEN_PRODUCT_READ_TOKEN }}
+        run: |
+          if [[ -z "$OXAGEN_PRODUCT_READ_TOKEN" ]]; then
+            echo "::error title=downstream canary (oxagen)::The OXAGEN_PRODUCT_READ_TOKEN secret is missing or empty, so this job cannot read oxageninc/product and would check nothing. Set it with: gh secret set OXAGEN_PRODUCT_READ_TOKEN --repo ${{ github.repository }}. A pull request from a fork gets no secrets, so it fails here too."
+            exit 1
+          fi
+
       - name: Checkout context-graph-protocol (this repo, HEAD)
         uses: actions/checkout@v7
         with:
           path: cgp
 
-      # Sparse, because oxagen is a large monorepo and only its fixture
-      # directories matter. The pattern matches by shape, not package name, so
-      # a set oxagen vendors into a new package is still discovered, and one
-      # the script cannot replay fails the run instead of going unchecked.
-      - name: Checkout oxagen (public, fixture directories only)
+      # Sparse, because oxageninc/product is a large monorepo and only its
+      # fixture directories matter. The pattern matches by shape, not package
+      # name, so a set oxagen vendors into a new package is still discovered,
+      # and one the script cannot replay fails the run instead of going
+      # unchecked. The token is not kept in the checkout's git config.
+      - name: Checkout oxageninc/product (private, fixture directories only)
         uses: actions/checkout@v7
         with:
-          repository: macanderson/oxagen
-          path: oxagen
+          repository: oxageninc/product
+          token: ${{ secrets.OXAGEN_PRODUCT_READ_TOKEN }}
+          persist-credentials: false
+          path: product
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /packages/*/fixtures/**
@@ -151,7 +164,7 @@ jobs:
         continue-on-error: true
         env:
           CGP_DIR: ${{ github.workspace }}/cgp
-          OXAGEN_DIR: ${{ github.workspace }}/oxagen
+          OXAGEN_DIR: ${{ github.workspace }}/product
         run: python3 ./cgp/.github/scripts/downstream-canary-oxagen.py
 
       # Same event split as stella-canary above: a scheduled run fails, a pull
@@ -163,7 +176,7 @@ jobs:
           {
             echo "### :warning: Downstream canary: \`oxagen\` failed"
             echo
-            echo "A fixture set oxagen (macanderson/oxagen) vendors from this repo no longer passes against HEAD (\`${{ github.sha }}\`). See the \`replay\` step log above for the failing test."
+            echo "A fixture set oxagen (oxageninc/product) vendors from this repo no longer passes against HEAD (\`${{ github.sha }}\`). See the \`replay\` step log above for the failing test."
           } >> "$GITHUB_STEP_SUMMARY"
           if [[ "${{ github.event_name }}" == "pull_request" ]]; then
             echo "Advisory on a pull request: a downstream repo does not block a merge here."
