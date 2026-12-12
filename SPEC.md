@@ -5,7 +5,7 @@
 **Status:** Frozen standard. The normative text closed on 2026-12-12 at the
 release tag [`contextgraph-v2.1.0`](https://github.com/macanderson/context-graph-protocol/tree/contextgraph-v2.1.0)
 ([ADR 0035](./docs/adr/0035-the-1-0-text-closes-at-a-release-tag.md)). This
-text takes editorial fixes only; a normative change goes into
+text takes editorial fixes only; a normative change to it goes into
 `contextgraph/1.1`.
 
 This document is the **single normative home** of the Context Graph Protocol.
@@ -1549,8 +1549,12 @@ The normative text of `contextgraph/1.0` closed at the release tag
 `contextgraph-v2.1.0`
 ([ADR 0035](./docs/adr/0035-the-1-0-text-closes-at-a-release-tag.md)). From
 that tag on, this document's `1.0` text takes editorial fixes only. Every
-normative change, additive ones included, goes into `contextgraph/1.1`, which
-carries `contextgraph/1.1-draft` until it freezes.
+normative change to the `1.0` core, additive ones included, goes into
+`contextgraph/1.1`, which carries `contextgraph/1.1-draft` until it freezes. A
+change that deletes or redefines a field still needs `contextgraph/2` (§13 U4),
+and the lifecycle record keeps its own `lifecycle/1.x` versioning (§13). The
+issue, witness and `CHANGELOG.md` steps above apply to the `1.1` draft; they no
+longer edit the `1.0` text.
 
 Pre-freeze, `docs/stability.md` permits breaking changes on a `0.x → 0.y` bump.
 Decisions taken under that latitude are recorded in [`docs/adr/`](./docs/adr/).

@@ -35,15 +35,22 @@ text per version.
    new informative example. Anything `SPEC.md` calls normative is not
    editorial: a wire shape, a requirement table row, the version rule, or a
    counting or format grammar.
-3. **Every later normative change goes into `contextgraph/1.1`,** additive
-   changes included. `1.1` is written as a draft and carries the version
-   string `contextgraph/1.1-draft` until it freezes in turn. It belongs to the
-   `contextgraph/1` family, so §3.1 and §13 already make it interoperate with
-   `1.0`. `PROTOCOL_VERSION` stays `contextgraph/1.0` until `1.1` freezes.
-4. **Conformance checks may still get stricter** when they enforce a
+3. **Every later normative change to the `1.0` core goes into
+   `contextgraph/1.1`,** additive changes included. `1.1` is written as a
+   draft and carries the version string `contextgraph/1.1-draft` until it
+   freezes in turn. It belongs to the `contextgraph/1` family, so §3.1 and §13
+   already make it interoperate with `1.0`. Two paths stay as they were: a
+   change that deletes or redefines a field still needs `contextgraph/2`
+   (§13 U4), and the lifecycle record keeps its own `lifecycle/1.x`
+   versioning (§13).
+4. **The version a peer sends names the text it implements.**
+   `PROTOCOL_VERSION` stays `contextgraph/1.0` until `1.1` freezes, and the
+   released crates implement the `1.0` text only. A build that implements a
+   `1.1` draft requirement sends `contextgraph/1.1-draft` in its handshake.
+5. **Conformance checks may still get stricter** when they enforce a
    requirement the `1.0` text already states, as GOVERNANCE.md allows. A check
    that enforces a new requirement belongs to `1.1`.
-5. **The crate train and the protocol text stay separate axes.** Crate `2.1.0`
+6. **The crate train and the protocol text stay separate axes.** Crate `2.1.0`
    is the release that carries the closed text. Later crate releases in `2.x`
    keep speaking `contextgraph/1.0` on the wire.
 

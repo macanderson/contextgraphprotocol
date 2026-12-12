@@ -39,9 +39,13 @@ The normative text of `contextgraph/1.0` closed on 2026-12-12 at the release
 tag `contextgraph-v2.1.0`
 ([ADR 0035](adr/0035-the-1-0-text-closes-at-a-release-tag.md)). A claim of
 `contextgraph/1.0` conformance refers to `SPEC.md` and the schemas at that tag.
-The `1.0` text now takes editorial fixes only. The next normative change,
-additive or not, opens `contextgraph/1.1`, written as `contextgraph/1.1-draft`
-until it freezes. `PROTOCOL_VERSION` stays `contextgraph/1.0` until then.
+The `1.0` text now takes editorial fixes only. The next normative change to
+the `1.0` core, additive or not, opens `contextgraph/1.1`, written as
+`contextgraph/1.1-draft` until it freezes. A deleted or redefined field still
+needs `contextgraph/2`, and the lifecycle record keeps its own `lifecycle/1.x`
+versioning. `PROTOCOL_VERSION` stays `contextgraph/1.0` until `1.1` freezes. A
+build that implements a `1.1` draft requirement before then sends
+`contextgraph/1.1-draft` in its handshake.
 
 ## Version-family negotiation
 
