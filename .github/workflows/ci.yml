@@ -866,3 +866,5 @@ jobs:
       # `--locked`, matching the real publish in release.yml: a dry run allowed
       # to update Cargo.lock proves something the publish will not do.
       - run: cargo publish --dry-run --locked -p contextgraph-types
+      - name: Published attestation dependencies upgrade an affected consumer lock
+        run: python3 .github/scripts/check-attestation-floor.py
