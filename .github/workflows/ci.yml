@@ -471,7 +471,7 @@ jobs:
 
   sdk-python-interpreters:
     name: sdk (python) runs on ${{ matrix.role }} interpreter (${{ matrix.python }})
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     # `requires-python = ">=3.9"` is a promise to every pip resolver, and every
     # other Python job here pins 3.12, so for a long time nothing ran the SDK
     # on any interpreter but that one (#107). The floor and the newest release
@@ -489,10 +489,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # The floor leg pins its runner image, and the newest leg does not.
+          # `actions/python-versions` publishes no 3.9 build for Ubuntu 26.04,
+          # which `ubuntu-latest` resolves to, so `setup-python` fails before
+          # a step runs: "The version '3.9' with architecture 'x64' was not
+          # found for Ubuntu 26.04." 24.04 is the newest image with a 3.9
+          # build. It moves when the floor does, or when 24.04 is retired.
           - role: floor
             python: "3.9"
+            os: ubuntu-24.04
           - role: newest
             python: "3.x"
+            os: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
