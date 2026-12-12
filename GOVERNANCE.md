@@ -66,6 +66,13 @@ Within `contextgraph/1`, normative evolution is additive-only. A removed,
 renamed, or repurposed wire field requires `contextgraph/2`; conformance checks
 may be strengthened when doing so enforces an already-normative requirement.
 
+On 2026-12-12 the normative text of `contextgraph/1.0` closed at the release
+tag `contextgraph-v2.1.0`
+([ADR 0035](./docs/adr/0035-the-1-0-text-closes-at-a-release-tag.md)). The
+standard is `SPEC.md` and the files under `schema/` at that tag. After it, the
+`1.0` text takes editorial fixes only, and every normative change, additive
+ones included, goes into a `contextgraph/1.1` draft.
+
 ## Governance evolution
 
 When Context Graph Protocol has a healthy base of independent providers and hosts, the maintainer

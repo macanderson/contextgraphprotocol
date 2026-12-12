@@ -2,7 +2,7 @@
 
 Context Graph Protocol (CGP) has two independent version axes:
 
-- **Crate version:** `2.0.0`, inherited from the workspace `Cargo.toml` by the
+- **Crate version:** `2.1.0`, inherited from the workspace `Cargo.toml` by the
   public Rust crates. This follows ordinary semantic versioning.
 - **Protocol version:** `contextgraph/1.0`, exposed as
   `contextgraph_types::PROTOCOL_VERSION` and negotiated on the wire.
@@ -32,6 +32,16 @@ The former `contextgraph/1.0-draft` identifier belongs to the same major family
 and remains wire-compatible. This deliberate compatibility means existing
 Stella deployments and other draft-era providers can migrate without a flag
 day. New implementations should emit `contextgraph/1.0`.
+
+## The closed 1.0 text
+
+The normative text of `contextgraph/1.0` closed on 2026-12-12 at the release
+tag `contextgraph-v2.1.0`
+([ADR 0035](adr/0035-the-1-0-text-closes-at-a-release-tag.md)). A claim of
+`contextgraph/1.0` conformance refers to `SPEC.md` and the schemas at that tag.
+The `1.0` text now takes editorial fixes only. The next normative change,
+additive or not, opens `contextgraph/1.1`, written as `contextgraph/1.1-draft`
+until it freezes. `PROTOCOL_VERSION` stays `contextgraph/1.0` until then.
 
 ## Version-family negotiation
 
