@@ -19,6 +19,9 @@ text lands without a human merge.
 
 ## [Unreleased]
 
+### Security
+- `contextgraph-types`: move attestation to `ed25519-dalek 3` and `curve25519-dalek 5.1.0` to fix RUSTSEC-2026-0620. Frozen v2 frame and record signatures, signed preimages, and strict-verification rejection cases remain covered by the same compatibility witness (#242).
+
 ### Added
 - Key validity windows for attestation keys (#136, #120; ADR 0028). A trusted key can carry an inclusive `not_before`/`not_after` window. It is checked against the time the verifier *received* the evidence, never the unsigned `issued_at`.
   - New in `contextgraph-types`: `KeyValidity`, `WindowPosition` and `compare_protocol_timestamps`.

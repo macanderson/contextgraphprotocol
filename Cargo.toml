@@ -33,7 +33,10 @@ async-trait = "0.1"
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"] }
 futures-util = "0.3"
 sha2 = "0.10"
-ed25519-dalek = "2"
+# Ed25519 3 retains strict verification. The explicit Curve25519 floor also
+# protects published-crate consumers whose lockfile still selects 5.0.0.
+ed25519-dalek = "3"
+curve25519-dalek = { version = "5.1.0", default-features = false }
 # RFC 8785 (JCS) canonicalization, used by the record layer's `record_hash` and
 # by the conformance suite's golden vectors. One pin here so the library and the
 # suite that checks it can never canonicalize with two different versions.
