@@ -19,6 +19,18 @@ text lands without a human merge.
 
 ## [Unreleased]
 
+## [2.1.0] — 2026-12-12 (crate release; contextgraph/1.0 text closed)
+
+Tagged `contextgraph-v2.1.0`. The four public crates move to 2.1.0:
+`contextgraph-types`, `contextgraph-host`, `contextgraph-conformance` and
+`contextgraph-trace`. The wire protocol is unchanged (`contextgraph/1.0`).
+
+This release also closes the normative text of `contextgraph/1.0`
+([ADR 0035](./docs/adr/0035-the-1-0-text-closes-at-a-release-tag.md)). The
+standard is `SPEC.md` and the files under `schema/` at this tag. From here the
+`1.0` text takes editorial fixes only, and every normative change, additive
+ones included, goes into a `contextgraph/1.1` draft.
+
 ### Security
 - `contextgraph-types`: move attestation to `ed25519-dalek 3` and `curve25519-dalek 5.1.0` to fix RUSTSEC-2026-0620. Frozen v2 frame and record signatures, signed preimages, and strict-verification rejection cases remain covered by the same compatibility witness (#242).
 
@@ -1320,7 +1332,8 @@ specification repository. Protocol version: `contextgraph/1.0-draft`.
   checklist).
 - Dual license files: `LICENSE-MIT`, `LICENSE-APACHE`.
 
-[Unreleased]: https://github.com/macanderson/context-graph-protocol/compare/contextgraph-v2.0.0...HEAD
+[Unreleased]: https://github.com/macanderson/context-graph-protocol/compare/contextgraph-v2.1.0...HEAD
+[2.1.0]: https://github.com/macanderson/context-graph-protocol/releases/tag/contextgraph-v2.1.0
 [2.0.0]: https://github.com/macanderson/context-graph-protocol/releases/tag/contextgraph-v2.0.0
 [0.1.2]: https://github.com/macanderson/context-graph-protocol/releases/tag/contextgraph-v0.1.2
 [0.1.0]: https://github.com/macanderson/context-graph-protocol/releases/tag/contextgraph-v0.1.0

@@ -42,7 +42,9 @@ version bump.
    [seven guarantees](./docs/overview.md) and the stability promise. A change
    that silently breaks a deployed provider is rejected unless it justifies a
    new major family.
-3. **Implementation.** A pull request implements it, updates this spec and
+3. **Implementation.** A pull request implements it, updates the spec (from
+   `contextgraph-v2.1.0` on, the `contextgraph/1.1` draft, never the closed
+   `1.0` text) and
    [`CHANGELOG.md`](./CHANGELOG.md) under `[Unreleased]`, and adds or updates a
    witness — a conformance check or a wire example in [`examples/`](./examples/).
 4. **Decision.** The maintainer approves or closes. While pre-1.0, the
@@ -65,6 +67,15 @@ negotiation.
 Within `contextgraph/1`, normative evolution is additive-only. A removed,
 renamed, or repurposed wire field requires `contextgraph/2`; conformance checks
 may be strengthened when doing so enforces an already-normative requirement.
+
+On 2026-12-12 the normative text of `contextgraph/1.0` closed at the release
+tag `contextgraph-v2.1.0`
+([ADR 0035](./docs/adr/0035-the-1-0-text-closes-at-a-release-tag.md)). The
+standard is `SPEC.md` and the files under `schema/` at that tag. After it, the
+`1.0` text takes editorial fixes only, and every normative change to the
+`1.0` core, additive ones included, goes into a `contextgraph/1.1` draft. A
+deleted or redefined field still needs `contextgraph/2`, and the lifecycle
+record keeps its own `lifecycle/1.x` versioning.
 
 ## Governance evolution
 
