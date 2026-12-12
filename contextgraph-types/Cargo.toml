@@ -23,6 +23,8 @@ publish = true
 default = []
 # Frame-layer provenance attestation (`SPEC.md` §6.5, ADR 0010). Its preimage is
 # a length-prefixed encoding of typed fields, so it needs no JSON canonicalizer.
+# It pulls in `sha2`, `ed25519-dalek` and `curve25519-dalek`. The last one is a
+# floor, `^5.1.0`, so a consumer's lock cannot keep RUSTSEC-2026-0620's 5.0.0.
 attestation = ["dep:sha2", "dep:ed25519-dalek", "dep:curve25519-dalek"]
 # Record-layer content addressing (lifecycle profile LH1, ADR 0017):
 # `record_hash` over the RFC 8785 (JCS) canonicalization of a record. A record

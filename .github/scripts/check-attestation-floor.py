@@ -8,9 +8,41 @@ existing package CI job after `cargo publish --dry-run`, never publish anything.
 
 import json
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 import tomllib
+
+# RUSTSEC-2026-0620 affects curve25519-dalek below 5.1.0.
+FLOOR = (5, 1, 0)
+FEATURES = [None, "attestation", "record-attestation"]
+
+
+def release(version):
+    """The (major, minor, patch) of a semver string; pre-release tags are ignored."""
+    parts = re.match(r"(\d+)\.(\d+)\.(\d+)", version)
+    if parts is None:
+        raise ValueError(f"not a semver version: {version!r}")
+    return tuple(int(part) for part in parts.groups())
+
+
+def problem(feature, selected):
+    """Why a resolved graph fails the floor, or None when it passes.
+
+    `feature` is None for a wire-only consumer, which must not pull in
+    curve25519-dalek at all. Any attestation feature must select it, and
+    every selected version must be at or above FLOOR.
+    """
+    if feature is None:
+        if selected:
+            return f"Wire-only consumers gained Curve25519: {sorted(selected)}"
+        return None
+    if not selected:
+        return f"{feature} resolved no Curve25519 at all"
+    affected = sorted(v for v in selected if release(v) < FLOOR)
+    if affected:
+        return f"{feature} retained an affected dependency: {affected}"
+    return None
 
 
 def cargo(directory, *arguments):
@@ -28,7 +60,7 @@ def main():
 
     # Every case starts with a real affected consumer lock. The final manifest
     # contains only the packaged library, so its own constraint must repair it.
-    for feature in [None, "attestation", "record-attestation"]:
+    for feature in FEATURES:
         with tempfile.TemporaryDirectory(prefix="cgp-floor-") as directory:
             directory = Path(directory)
             (directory / "src").mkdir()
@@ -48,14 +80,9 @@ def main():
                 item["version"] for item in graph["packages"]
                 if item["name"] == "curve25519-dalek"
             }
-            if feature is None:
-                if selected:
-                    raise SystemExit(f"Wire-only consumers gained Curve25519: {selected}")
-            elif not selected or any(
-                tuple(int(part) for part in version.split(".")[:3]) < (5, 1, 0)
-                for version in selected
-            ):
-                raise SystemExit(f"{feature} retained an affected dependency: {selected}")
+            failure = problem(feature, selected)
+            if failure is not None:
+                raise SystemExit(failure)
             print(f"PASS {feature or 'wire-only'}: Curve25519 versions {sorted(selected)}")
 
 
