@@ -7,7 +7,7 @@ Usage (matches downstream-canary-stella.sh — env vars, no flags, safe to run
 twice):
 
     CGP_DIR=/path/to/context-graph-protocol \\
-    OXAGEN_DIR=/path/to/oxagen \\
+    OXAGEN_DIR=/path/to/oxageninc/product \\
     python3 .github/scripts/downstream-canary-oxagen.py
 
 Exits 0 when every vendored fixture set still passes this checkout's own
@@ -16,9 +16,9 @@ fixture tests, 1 otherwise. Needs python3 (stdlib only) and cargo.
 What oxagen pins, and why a build is the wrong canary for it:
 
   stella consumes the contextgraph-* crates as Rust dependencies, so its
-  canary builds stella against HEAD. `macanderson/oxagen` (public; the
-  repository this job once called `oxagen-platform`, which does not exist)
-  is a TypeScript monorepo. What it takes from this repository is data:
+  canary builds stella against HEAD. oxagen's code is in
+  `oxageninc/product`, a private TypeScript monorepo; the workflow reads it
+  with a read-only token. What it takes from this repository is data:
   golden fixture sets copied into its packages, each beside a `manifest.json`
   that names this repository as `upstream_repository`, the commit it was
   copied at, and a sha256 per file. oxagen's own tests validate its code
@@ -146,7 +146,7 @@ def main() -> int:
     ).resolve()
     oxagen_env = os.environ.get("OXAGEN_DIR")
     if not oxagen_env:
-        print("::error::OXAGEN_DIR is not set — point it at a checkout of macanderson/oxagen")
+        print("::error::OXAGEN_DIR is not set — point it at a checkout of oxageninc/product")
         return 1
     oxagen_dir = Path(oxagen_env).resolve()
     if not oxagen_dir.is_dir():
